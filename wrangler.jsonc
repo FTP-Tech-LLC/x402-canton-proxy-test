@@ -1,0 +1,39 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "x402-canton-proxy-test",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-01",
+	"observability": { "enabled": true },
+	"upload_source_maps": true,
+	"vars": {
+		// Canton party you are paid to, like name::1220…
+		"PAY_TO": "ftp-x402-demo::12209a0d3ab729afdbdb519a5616b5870538fa75c25ed7be3752aab3c026d8dcc4d8",
+		// Paths that need payment. Price is in tokens; asset is CC or a symbol from the facilitator's /supported list.
+		"PROTECTED_PATTERNS": [{ "pattern": "/premium/*", "price": "0.01", "asset": "CC", "description": "Premium content" }],
+		"FACILITATOR_URL": "https://facilitator.ftptech.xyz",
+		// EXTERNAL ORIGIN - your API on its own URL. Uncomment and set it when you connect your API.
+		// "ORIGIN_URL": "https://api.example.com",
+	},
+	// =========================================================================
+	// ROUTES - run the proxy in front of your own site
+	// =========================================================================
+	// With a route and no ORIGIN_URL, requests go on to the origin in your Cloudflare DNS.
+	//
+	// "routes": [
+	// 	{
+	// 		"pattern": "api.example.com/*",
+	// 		"zone_name": "example.com",
+	// 	},
+	// ],
+	// =========================================================================
+	// SERVICE BINDING - your API is another Worker in this account
+	// =========================================================================
+	// Faster than ORIGIN_URL (no network hop), and the origin Worker needs no public route.
+	//
+	// "services": [
+	// 	{
+	// 		"binding": "ORIGIN_SERVICE",
+	// 		"service": "my-origin-worker",
+	// 	},
+	// ],
+}
